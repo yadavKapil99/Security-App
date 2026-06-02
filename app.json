@@ -9,7 +9,10 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": ["paytmmp"]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +20,17 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.SafeTensor"
+      "package": "com.anonymous.SafeTensor",
+      "queries": [
+        {
+          "intent": {
+            "action": "android.intent.action.VIEW",
+            "data": {
+              "scheme": "paytmmp"
+            }
+          }
+        }
+      ]
     },
     "web": {
       "output": "static",

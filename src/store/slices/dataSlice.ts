@@ -1,15 +1,19 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const dataSlice = createSlice({
-  name: 'securityData',
+  name: "securityData",
   initialState: {
-    userId: '123e4567-e89b-12d3-a456-426614174000', 
+    userId: "123e4567-e89b-12d3-a456-426614174000",
     location: {},
-    devMode:{},
-    vpn:{},
-    ip:{},
-    deviceInfo:{},
-    appList: [],
+    devMode: {},
+    vpn: {},
+    ip: {},
+    deviceInfo: {},
+    appList: [
+      { name: "WhatsApp", installed: true },
+      { name: "Amazon", installed: true },
+      { name: "Groww", installed: false },
+    ],
   },
   reducers: {
     setUser: (state, action) => {
@@ -32,9 +36,17 @@ const dataSlice = createSlice({
     },
     setAppList: (state, action) => {
       state.appList = action.payload;
-    }
+    },
   },
 });
 
-export const { setUser, setLocation, setDevMode, setVpn, setIp, setDeviceInfo, setAppList } = dataSlice.actions;
+export const {
+  setUser,
+  setLocation,
+  setDevMode,
+  setVpn,
+  setIp,
+  setDeviceInfo,
+  setAppList,
+} = dataSlice.actions;
 export default dataSlice.reducer;
